@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420">
+  <rect width="760" height="420" fill="#0d1117"/>
+  <text x="200" y="28" fill="#e6edf3" font-family="monospace" font-size="16" text-anchor="middle">envoltório convexo</text>
+  <text x="570" y="28" fill="#e6edf3" font-family="monospace" font-size="16" text-anchor="middle">f(x) = x²/2: secante e tangente</text>
+  <polygon points="62.86,210.00 108.57,346.00 291.43,346.00 337.14,210.00 245.71,74.00 154.29,74.00" fill="#1f6feb" fill-opacity="0.25" stroke="#58a6ff" stroke-width="2"/>
+  <circle cx="108.57" cy="346.00" r="5" fill="#3fb950"/>
+  <circle cx="291.43" cy="346.00" r="5" fill="#3fb950"/>
+  <circle cx="337.14" cy="210.00" r="5" fill="#3fb950"/>
+  <circle cx="245.71" cy="74.00" r="5" fill="#3fb950"/>
+  <circle cx="154.29" cy="74.00" r="5" fill="#3fb950"/>
+  <circle cx="62.86" cy="210.00" r="5" fill="#3fb950"/>
+  <circle cx="200.00" cy="210.00" r="5" fill="#d29922"/>
+  <circle cx="200.00" cy="278.00" r="5" fill="#d29922"/>
+  <text x="200" y="408" fill="#8b949e" font-family="monospace" font-size="13" text-anchor="middle">6 vértices, área 18; 2 pontos interiores</text>
+  <line x1="420.00" y1="346.00" x2="720.00" y2="346.00" stroke="#30363d" stroke-width="1"/>
+  <line x1="570.00" y1="380.00" x2="570.00" y2="40.00" stroke="#30363d" stroke-width="1"/>
+  <polyline points="420.00,71.73 426.82,96.10 433.64,119.33 440.45,141.43 447.27,162.40 454.09,182.23 460.91,200.93 467.73,218.50 474.55,234.93 481.36,250.23 488.18,264.40 495.00,277.43 501.82,289.33 508.64,300.10 515.45,309.73 522.27,318.23 529.09,325.60 535.91,331.83 542.73,336.93 549.55,340.90 556.36,343.73 563.18,345.43 570.00,346.00 576.82,345.43 583.64,343.73 590.45,340.90 597.27,336.93 604.09,331.83 610.91,325.60 617.73,318.23 624.55,309.73 631.36,300.10 638.18,289.33 645.00,277.43 651.82,264.40 658.64,250.23 665.45,234.93 672.27,218.50 679.09,200.93 685.91,182.23 692.73,162.40 699.55,141.43 706.36,119.33 713.18,96.10 720.00,71.73" fill="none" stroke="#58a6ff" stroke-width="2"/>
+  <line x1="467.73" y1="218.50" x2="672.27" y2="218.50" stroke="#d29922" stroke-width="2" stroke-dasharray="6 4"/>
+  <line x1="583.64" y1="380.00" x2="720.00" y2="153.33" stroke="#3fb950" stroke-width="2"/>
+  <circle cx="638.18" cy="289.33" r="5" fill="#3fb950"/>
+  <text x="570" y="408" fill="#8b949e" font-family="monospace" font-size="13" text-anchor="middle">secante acima, tangente abaixo</text>
+</svg>
