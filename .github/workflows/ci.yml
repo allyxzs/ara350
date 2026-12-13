@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Instalar o Groovy 4.0.24
+        run: |
+          curl -fsSL -o /tmp/groovy.zip \
+            https://groovy.jfrog.io/artifactory/dist-release-local/groovy-zips/apache-groovy-binary-4.0.24.zip
+          unzip -q /tmp/groovy.zip -d "$HOME"
+          mv "$HOME/groovy-4.0.24" "$HOME/groovy"
+          echo "GROOVY_HOME=$HOME/groovy" >> "$GITHUB_ENV"
+      - name: Testes
+        run: |
+          chmod +x bin/ara350
+          make test
+      - name: Build
+        run: make build
+      - name: Versão e demo
+        run: |
+          ./bin/ara350 --version
+          ./bin/ara350 demo
+      - name: grafico.svg determinístico
+        run: |
+          make grafico
+          git diff --exit-code assets/grafico.svg
