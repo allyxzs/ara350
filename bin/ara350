@@ -1,0 +1,52 @@
+#!/bin/sh
+# Lançador do ARA 350 — Análise Convexa em Groovy.
+# Usa GROOVY_HOME/JAVA_HOME do ambiente, ou ~/groovy e ~/jdk-17.
+# Compila com groovyc na primeira execução; zero dependências externas.
+DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+cd "$DIR" || exit 1
+if [ -z "${PATH:-}" ]; then
+  PATH="/usr/local/bin:/usr/bin:/bin"
+  export PATH
+fi
+if [ -z "${HOME:-}" ]; then
+  HOME=$(getent passwd "$(id -u)" 2>/dev/null | cut -d: -f6)
+  export HOME
+fi
+# Candidatos: $HOME e dois níveis acima do projeto (~/workspace/ara350 -> ~).
+AVO=$(dirname -- "$(dirname -- "$DIR")")
+if [ -z "${JAVA_HOME:-}" ]; then
+  for candidato in "$HOME/jdk-17" "$AVO/jdk-17"; do
+    if [ -x "$candidato/bin/java" ]; then
+      JAVA_HOME="$candidato"
+      export JAVA_HOME
+      break
+    fi
+  done
+fi
+if [ -z "${GROOVY_HOME:-}" ]; then
+  for candidato in "$HOME/groovy" "$AVO/groovy"; do
+    if [ -x "$candidato/bin/groovyc" ]; then
+      GROOVY_HOME="$candidato"
+      export GROOVY_HOME
+      break
+    fi
+  done
+fi
+JAVA_BIN="java"
+if [ -n "${JAVA_HOME:-}" ] && [ -x "$JAVA_HOME/bin/java" ]; then
+  JAVA_BIN="$JAVA_HOME/bin/java"
+fi
+if [ ! -f build/classes/ara350/Main.class ]; then
+  if [ -z "${GROOVY_HOME:-}" ] || [ ! -x "$GROOVY_HOME/bin/groovyc" ]; then
+    echo "Erro: Groovy não encontrado (procurei GROOVY_HOME e ~/groovy)." >&2
+    echo "Instale o Groovy 4.0.x (https://groovy.apache.org/download.html) e um JDK 17+." >&2
+    exit 1
+  fi
+  mkdir -p build/classes
+  "$GROOVY_HOME/bin/groovyc" --encoding UTF-8 -d build/classes src/ara350/*.groovy || exit 1
+fi
+if [ -z "${GROOVY_HOME:-}" ]; then
+  echo "Erro: GROOVY_HOME não definido e ~/groovy não encontrado." >&2
+  exit 1
+fi
+exec "$JAVA_BIN" -Dfile.encoding=UTF-8 -cp "build/classes:$GROOVY_HOME/lib/*" ara350.Main "$@"
